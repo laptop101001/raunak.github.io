@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Small Page For Raunak</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:linear-gradient(135deg,#ffd6e7,#ffeef5,#fff7fb);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  overflow:hidden;
+  color:#333;
+}
+
+.card{
+  background:white;
+  padding:48px;
+  border-radius:26px;
+  max-width:720px;
+  text-align:center;
+  box-shadow:0 25px 50px rgba(0,0,0,0.12);
+  position:relative;
+  z-index:2;
+}
+
+h1{
+  font-size:36px;
+  margin-bottom:10px;
+}
+
+.permission{
+  font-size:18px;
+  line-height:1.6;
+  margin-top:10px;
+  margin-bottom:28px;
+}
+
+button{
+  padding:14px 28px;
+  border:none;
+  border-radius:24px;
+  background:#ff8fb1;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 6px 14px rgba(0,0,0,0.1);
+}
+
+button:hover{
+  transform:scale(1.07);
+  background:#ff6f9c;
+}
+
+.mainMessage{
+  display:none;
+  line-height:1.75;
+  font-size:18px;
+}
+
+.section{
+  margin:18px 0;
+}
+
+.end{
+  margin-top:26px;
+  font-size:22px;
+  font-weight:600;
+}
+
+.love{
+  margin-top:32px;
+  font-size:30px;
+  font-weight:600;
+  opacity:0;
+  transform:scale(0.7);
+  transition:all 1.2s ease;
+}
+
+.love.show{
+  opacity:1;
+  transform:scale(1);
+}
+
+.small{
+  font-size:13px;
+  color:#888;
+  margin-top:10px;
+}
+
+.heart{
+  position:absolute;
+  bottom:-50px;
+  font-size:20px;
+  animation:floatUp linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  from{ transform:translateY(0); opacity:0.8; }
+  to{ transform:translateY(-110vh); opacity:0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="permissionCard">
+
+<h1>Hey Raunak 💗</h1>
+
+<p class="permission">
+Can I borrow one small click from you? 😊✨<br><br>
+Click the button below and step into a tiny fullscreen world for a moment — a small space where the only real glamour is you. 🌸
+</p>
+
+<button onclick="enterWorld()">Click here and step into this little world when you need a smile</button>
+
+</div>
+
+
+<div class="card mainMessage" id="mainCard">
+
+<h1>Hey Raunak 💗</h1>
+
+<div class="section">
+I know you said what happened didn’t really bother you. Maybe it didn’t… but I still wanted to remind you of something.
+</div>
+
+<div class="section">
+The Raunak I know is kind, genuine, and someone who makes people feel comfortable just by being herself.
+</div>
+
+<div class="section">
+Some people judge from the outside, but the people who actually know you, know how amazing you are.
+</div>
+
+<div class="section">
+And honestly, I'm just really glad that someone like you exists in my life dear ✨👸
+</div>
+
+<div class="end">
+You matter. Always. 🌸
+  Aap Ho Hi Itne Acche 👀🎀
+</div>
+
+<div class="love" id="loveMessage">
+I Love You ❣️🤗
+</div>
+
+<p class="small">(A small page made with care)</p>
+
+</div>
+
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function goFullscreen(){
+  const elem=document.documentElement;
+
+  if(elem.requestFullscreen){
+    elem.requestFullscreen();
+  }else if(elem.webkitRequestFullscreen){
+    elem.webkitRequestFullscreen();
+  }else if(elem.msRequestFullscreen){
+    elem.msRequestFullscreen();
+  }
+}
+
+function enterWorld(){
+
+  goFullscreen();
+
+  document.getElementById('permissionCard').style.display='none';
+
+  const main=document.getElementById('mainCard');
+  main.style.display='block';
+
+  const music=document.getElementById('bgMusic');
+  music.play().catch(()=>{});
+
+  setTimeout(()=>{
+    document.getElementById('loveMessage').classList.add('show');
+  },2500);
+
+}
+
+function createHeart(){
+  const heart=document.createElement('div');
+  heart.classList.add('heart');
+
+  const hearts=['💗','💕','💖','💞','🌸'];
+  heart.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.animationDuration=(6+Math.random()*6)+'s';
+  heart.style.fontSize=(16+Math.random()*20)+'px';
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{heart.remove();},12000);
+}
+
+setInterval(createHeart,600);
+
+</script>
+
+</body>
+</html>
